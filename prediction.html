@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <span class="section-kicker">Prediction Result</span>
+    <h1 class="section-title">Expected occupancy for {{ prediction.route }}</h1>
+    <p class="muted-copy mb-0">{{ day }} at {{ travel_time }}</p>
+  </div>
+</section>
+
+<section class="result-section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="result-card text-center">
+          <div class="occupancy-ring {{ prediction.crowd_level|lower }}">
+            <span>{{ "%.0f"|format(prediction.occupancy) }}%</span>
+          </div>
+          <h2 class="mt-4 mb-2">Predicted Occupancy</h2>
+          <span class="badge crowd-badge {{ prediction.crowd_level|lower }}">{{ prediction.crowd_level|upper }}</span>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="detail-panel">
+          <div class="detail-row">
+            <span>Route</span>
+            <strong>{{ prediction.route }}</strong>
+          </div>
+          <div class="detail-row">
+            <span>Source</span>
+            <strong>{{ prediction.source }}</strong>
+          </div>
+          <div class="detail-row">
+            <span>Destination</span>
+            <strong>{{ prediction.destination }}</strong>
+          </div>
+          <div class="detail-row">
+            <span>Crowd Status</span>
+            <strong>{{ prediction.crowd_level }}</strong>
+          </div>
+          <div class="recommendation-box">
+            <span class="section-kicker">Travel Recommendation</span>
+            <p>{{ prediction.recommendation }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if suggestions %}
+<section class="suggestion-section">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2 mb-3">
+      <div>
+        <span class="section-kicker">Same Route Bus Suggestion Module</span>
+        <h2 class="section-title mb-0">Next buses on this route</h2>
+        <p class="muted-copy mb-0">Upcoming buses for {{ prediction.route }}</p>
+      </div>
+      <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">Compare Analytics</a>
+    </div>
+    <div class="row g-3">
+      {% for suggestion in suggestions %}
+      <div class="col-md-4">
+        <div class="route-card">
+          <span class="bus-pill">{{ suggestion.bus_label }}</span>
+          <span class="route-label">{{ suggestion.arrival_time }} arrival · {{ suggestion.wait_minutes }} min wait</span>
+          <strong>{{ "%.0f"|format(suggestion.occupancy) }}%</strong>
+          <span class="badge crowd-badge {{ suggestion.crowd_level|lower }}">{{ suggestion.crowd_level }}</span>
+          <p>Expected Comfort Level: {{ suggestion.comfort }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

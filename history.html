@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <span class="section-kicker">Prediction History</span>
+    <h1 class="section-title">Stored passenger occupancy predictions</h1>
+    <p class="muted-copy mb-0">Every prediction is saved in SQLite for audit, reporting, and project demonstration.</p>
+  </div>
+</section>
+
+<section class="history-section">
+  <div class="container">
+    <div class="table-panel">
+      <div class="table-responsive">
+        <table class="table align-middle sortable-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Route</th>
+              <th>Source</th>
+              <th>Destination</th>
+              <th>Occupancy</th>
+              <th>Crowd Level</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in history %}
+            <tr>
+              <td>{{ row.timestamp }}</td>
+              <td>{{ row.route }}</td>
+              <td>{{ row.source }}</td>
+              <td>{{ row.destination }}</td>
+              <td data-sort="{{ row.occupancy }}">{{ "%.2f"|format(row.occupancy) }}%</td>
+              <td><span class="badge crowd-badge {{ row.crowd_level|lower }}">{{ row.crowd_level }}</span></td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="6" class="text-center py-5 muted-copy">No predictions have been stored yet.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6">
+        <span class="section-kicker">Smart City Transport Intelligence</span>
+        <h1 class="hero-title">AI-Based Bus Occupancy Prediction and Route Suggestion System</h1>
+        <p class="hero-text">
+          A Flask and machine learning web application that predicts expected bus crowding,
+          classifies passenger comfort, and suggests less crowded Jammu routes for better travel planning.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#predictionForm" class="btn btn-primary btn-lg">Predict Occupancy</a>
+          <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary btn-lg">View Analytics</a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <img src="{{ url_for('static', filename='images/smart_bus.svg') }}?v=4" class="hero-illustration" alt="Smart bus transport illustration">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-section">
+  <div class="container">
+    <div class="row g-3">
+      <div class="col-6 col-lg-3">
+        <div class="stat-card">
+          <span class="stat-label">Jammu Routes</span>
+          <strong>{{ stats.routes }}</strong>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-card">
+          <span class="stat-label">Dataset Records</span>
+          <strong>{{ "{:,}".format(stats.records) }}</strong>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-card">
+          <span class="stat-label">Best Model</span>
+          <strong class="stat-small">{{ stats.best_model }}</strong>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-card">
+          <span class="stat-label">Avg Derived Occupancy</span>
+          <strong>{{ "%.1f"|format(stats.average_target) }}%</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="form-section" id="predictionForm">
+  <div class="container">
+    <div class="row g-4 align-items-start">
+      <div class="col-lg-5">
+        <span class="section-kicker">Passenger Decision Support</span>
+        <h2 class="section-title">Check expected bus crowding before travel</h2>
+        <p class="muted-copy">
+          The model uses real GTFS-derived congestion, speed, trip frequency, SRI, and travel-time features.
+          Jammu route names are shown through a route abstraction layer for demonstration and viva presentation.
+        </p>
+        <div class="info-strip">
+          <span class="info-icon">BUS</span>
+          <span>Low: 0-40% &nbsp; Medium: 41-70% &nbsp; High: 71-100%</span>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="form-panel">
+          <form method="post" action="{{ url_for('predict') }}" class="needs-validation" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="route" class="form-label">Route Number</label>
+                <select class="form-select" id="route" name="route" required>
+                  {% for route in routes %}
+                    <option value="{{ route.route_id }}">{{ route.route_id }} - {{ route.destination }}</option>
+                  {% endfor %}
+                </select>
+                <div class="invalid-feedback">Please select a route.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="day" class="form-label">Day of Week</label>
+                <select class="form-select" id="day" name="day" required>
+                  {% for day in days %}
+                    <option value="{{ day }}">{{ day }}</option>
+                  {% endfor %}
+                </select>
+                <div class="invalid-feedback">Please select a day.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="source" class="form-label">Source</label>
+                <select class="form-select" id="source" name="source" required>
+                  {% for route in routes %}
+                    <option value="{{ route.source }}">{{ route.source }}</option>
+                  {% endfor %}
+                </select>
+                <div class="invalid-feedback">Please select a source.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="destination" class="form-label">Destination</label>
+                <select class="form-select" id="destination" name="destination" required>
+                  {% for route in routes %}
+                    <option value="{{ route.destination }}">{{ route.destination }}</option>
+                  {% endfor %}
+                </select>
+                <div class="invalid-feedback">Please select a destination.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="travel_time" class="form-label">Travel Time</label>
+                <input type="time" class="form-control" id="travel_time" name="travel_time" value="09:00" required>
+                <div class="invalid-feedback">Please enter a valid travel time.</div>
+              </div>
+              <div class="col-md-6 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100 btn-lg">Predict Occupancy</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  window.routeOptions = {{ routes|tojson }};
+</script>
+{% endblock %}

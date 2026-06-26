@@ -1,0 +1,14 @@
+[
+  {
+    "model": "Linear Regression",
+    "mae": 3.5153,
+    "rmse": 4.5334,
+    "r2": 0.9166
+  },
+  {
+    "model": "Random Forest Regressor",
+    "mae": 0.1758,
+    "rmse": 0.4963,
+    "r2": 0.999
+  }
+]

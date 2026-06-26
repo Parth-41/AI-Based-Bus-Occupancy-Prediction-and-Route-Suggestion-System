@@ -1,0 +1,52 @@
+{
+  "model": "Random Forest Regressor",
+  "mae": 0.1758,
+  "rmse": 0.4963,
+  "r2": 0.999,
+  "dataset_rows": 66913,
+  "target_mean": 57.4158,
+  "target_min": 5.54,
+  "target_max": 84.57,
+  "best_model": "Random Forest Regressor",
+  "feature_columns": [
+    "speed",
+    "Number_of_trips",
+    "SRI",
+    "time_hours",
+    "arrival_minutes",
+    "hour",
+    "day_code",
+    "is_peak",
+    "morning_peak_score",
+    "evening_peak_score",
+    "office_hour_score",
+    "college_release_score",
+    "stop_id_from",
+    "stop_id_to",
+    "trip_route_code",
+    "Degree_of_congestion",
+    "travel_period"
+  ],
+  "numeric_features": [
+    "speed",
+    "Number_of_trips",
+    "SRI",
+    "time_hours",
+    "arrival_minutes",
+    "hour",
+    "day_code",
+    "is_peak",
+    "morning_peak_score",
+    "evening_peak_score",
+    "office_hour_score",
+    "college_release_score"
+  ],
+  "categorical_features": [
+    "stop_id_from",
+    "stop_id_to",
+    "trip_route_code",
+    "Degree_of_congestion",
+    "travel_period"
+  ],
+  "occupancy_formula": "0.34*congestion + 0.16*inverse_speed + 0.13*number_of_trips + 0.11*SRI + 0.06*travel_time + 0.20*office_hour_score + 0.06*college_release_score - night/weekend relief, with an office-hour occupancy floor"
+}
